@@ -30,10 +30,12 @@ FIX "gnutls" "$GNUTLS_FILE" sed -i '/package.mk/a CONFIGURE_ARGS += --without-tp
 ARGON_FILE="$PACKAGE_PATH/luci-theme-argon/luci-app-argon-config/root/etc/config/argon"
 FIX "theme-argon" "$ARGON_FILE" sed -i "s/primary '.*'/primary '#31a1a1'/g; s/'0.2'/'0.5'/g; s/'none'/'bing'/g; s/'600'/'normal'/g" "$ARGON_FILE"
 
-#修改aurora菜单式样
-AURORA_PATH="$PACKAGE_PATH/luci-app-aurora-config/root/usr/share/aurora"
-FIX "theme-aurora" "$AURORA_PATH" find "$AURORA_PATH" -type f -name '*.template' -exec sed -i \
-	"s/nav_type '.*'/nav_type 'dropdown'/g; s/struct_radius_base '.*'/struct_radius_base '0.125rem'/g" {} +
+
+#保留 7Dollar 的 ucode 模板源码，让路由器运行时加载主题自带的 luci.7dollar
+DOLLAR_THEME_MAKEFILE="$PACKAGE_PATH/luci-theme-7dollar/Makefile"
+if [ -f "$DOLLAR_THEME_MAKEFILE" ] && ! grep -Eq '^[[:blank:]]*LUCI_MINIFY_UT[[:blank:]]*[:?+]?=' "$DOLLAR_THEME_MAKEFILE"; then
+	FIX "theme-7dollar" "$DOLLAR_THEME_MAKEFILE" sed -i '/^include .*\/luci\.mk$/i LUCI_MINIFY_UT:=0' "$DOLLAR_THEME_MAKEFILE"
+fi
 
 #修改mini-diskmanager菜单位置
 DISKMANAGER_FILE="$PACKAGE_PATH/luci-app-mini-diskmanager/luci-app-mini-diskmanager/root/usr/share/luci/menu.d/luci-app-mini-diskmanager.json"
