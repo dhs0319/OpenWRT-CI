@@ -45,6 +45,24 @@ if [ -n "$WRT_PACKAGE" ]; then
 	echo -e "$WRT_PACKAGE" >> ./.config
 fi
 
+#Honk 运行需要内核 BTF、cgroup BPF 和网络命名空间
+if awk '
+	/^(# )?CONFIG_PACKAGE_honk(=| is not set$)/ { honk = /=[ym]$/ }
+	/^(# )?CONFIG_PACKAGE_luci-app-honk(=| is not set$)/ { luci = /=[ym]$/ }
+	END { exit !(honk || luci) }
+' .config; then
+	sed -i -E '/^(# )?CONFIG_KERNEL_(DEBUG_INFO(_BTF|_REDUCED)?|CGROUPS|CGROUP_BPF|NAMESPACES|NET_NS)(=| is not set$)/d' .config
+	cat >> .config <<'EOF'
+CONFIG_KERNEL_DEBUG_INFO=y
+# CONFIG_KERNEL_DEBUG_INFO_REDUCED is not set
+CONFIG_KERNEL_DEBUG_INFO_BTF=y
+CONFIG_KERNEL_CGROUPS=y
+CONFIG_KERNEL_CGROUP_BPF=y
+CONFIG_KERNEL_NAMESPACES=y
+CONFIG_KERNEL_NET_NS=y
+EOF
+fi
+
 #高通平台调整
 DTS_PATH="./target/linux/qualcommax/dts/"
 if [[ "${WRT_TARGET^^}" == *"QUALCOMMAX"* ]]; then
