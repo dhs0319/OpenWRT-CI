@@ -37,10 +37,6 @@ if [ -f "$DOLLAR_THEME_MAKEFILE" ] && ! grep -Eq '^[[:blank:]]*LUCI_MINIFY_UT[[:
 	FIX "theme-7dollar" "$DOLLAR_THEME_MAKEFILE" sed -i '/^include .*\/luci\.mk$/i LUCI_MINIFY_UT:=0' "$DOLLAR_THEME_MAKEFILE"
 fi
 
-#修改mini-diskmanager菜单位置
-DISKMANAGER_FILE="$PACKAGE_PATH/luci-app-mini-diskmanager/luci-app-mini-diskmanager/root/usr/share/luci/menu.d/luci-app-mini-diskmanager.json"
-FIX "mini-diskmanager" "$DISKMANAGER_FILE" sed -i "s/services/system/g" "$DISKMANAGER_FILE"
-
 #修改natmapt菜单位置
 NATMAPT_FILE="$PACKAGE_PATH/luci-app-natmapt/root/usr/share/luci/menu.d/luci-app-natmap.json"
 FIX "natmapt" "$NATMAPT_FILE" sed -i "s/network/services/g" "$NATMAPT_FILE"
