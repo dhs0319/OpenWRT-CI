@@ -32,10 +32,10 @@ FIX "theme-argon" "$ARGON_FILE" sed -i "s/primary '.*'/primary '#31a1a1'/g; s/'0
 
 
 #保留 7Dollar 的 ucode 模板源码，让路由器运行时加载主题自带的 luci.7dollar
-DOLLAR_THEME_MAKEFILE="$PACKAGE_PATH/luci-theme-7dollar/Makefile"
-if [ -f "$DOLLAR_THEME_MAKEFILE" ] && ! grep -Eq '^[[:blank:]]*LUCI_MINIFY_UT[[:blank:]]*[:?+]?=' "$DOLLAR_THEME_MAKEFILE"; then
-	FIX "theme-7dollar" "$DOLLAR_THEME_MAKEFILE" sed -i '/^include .*\/luci\.mk$/i LUCI_MINIFY_UT:=0' "$DOLLAR_THEME_MAKEFILE"
-fi
+# DOLLAR_THEME_MAKEFILE="$PACKAGE_PATH/luci-theme-7dollar/Makefile"
+# if [ -f "$DOLLAR_THEME_MAKEFILE" ] && ! grep -Eq '^[[:blank:]]*LUCI_MINIFY_UT[[:blank:]]*[:?+]?=' "$DOLLAR_THEME_MAKEFILE"; then
+# 	FIX "theme-7dollar" "$DOLLAR_THEME_MAKEFILE" sed -i '/^include .*\/luci\.mk$/i LUCI_MINIFY_UT:=0' "$DOLLAR_THEME_MAKEFILE"
+# fi
 
 #修改natmapt菜单位置
 NATMAPT_FILE="$PACKAGE_PATH/luci-app-natmapt/root/usr/share/luci/menu.d/luci-app-natmap.json"
