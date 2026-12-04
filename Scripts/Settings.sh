@@ -32,6 +32,7 @@ echo "CONFIG_PACKAGE_luci-theme-$WRT_THEME=y" >> ./.config
 echo "CONFIG_PACKAGE_luci-app-$WRT_THEME=y" >> ./.config
 #MaoFan 的数据采集包由仪表盘自动依赖
 if [ "$WRT_THEME" = "maofan" ]; then
+	echo "CONFIG_PACKAGE_maofan-stun=y" >> ./.config
 	echo "CONFIG_PACKAGE_nlbwmon=y" >> ./.config
 else
 	echo "CONFIG_PACKAGE_luci-app-$WRT_THEME-config=y" >> ./.config
