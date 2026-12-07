@@ -58,7 +58,6 @@ UPDATE_PACKAGE "shadcn" "eamonxg/luci-theme-shadcn" "main"
 # UPDATE_PACKAGE "7dollar" "itsmaiGe/luci-theme-7dollar" "main"
 UPDATE_PACKAGE "maofan" "huladabang/luci-theme-maofan" "main"
 
-UPDATE_PACKAGE "flclash" "LianXia233/luci-app-flclash" "main"
 UPDATE_PACKAGE "honk" "kenzok8/openwrt-honk" "main"
 UPDATE_PACKAGE "momo" "nikkinikki-org/OpenWrt-momo" "main"
 UPDATE_PACKAGE "nikki" "nikkinikki-org/OpenWrt-nikki" "main"
